@@ -1,5 +1,6 @@
-import { Phone, Mail, MapPin } from 'lucide-react';
+import { Phone, Mail, MapPin, MessageCircle } from 'lucide-react';
 import { CENTRAL_CONTACT, COMARCAS, getTelHref } from '../data/centers';
+import logoOficial from '../assets/logo-oficial.webp';
 
 export default function Footer({ onNavigate, onSelectComarca }) {
   return (
@@ -7,19 +8,15 @@ export default function Footer({ onNavigate, onSelectComarca }) {
       <div className="container">
         <div className="footer-grid">
           <div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '14px' }}>
-              <span
-                className="brand-mark"
-                style={{ backgroundColor: '#D95D24', width: '36px', height: '36px', fontSize: '0.95rem' }}
-              >
-                FG
-              </span>
-              <span style={{ fontFamily: 'var(--font-display)', fontWeight: 800, color: '#fff', fontSize: '1.05rem' }}>
-                Autoescuelas Fernando Guillem
-              </span>
+            <div style={{ marginBottom: '16px' }}>
+              <img
+                src={logoOficial}
+                alt="Autoescuelas Fernando Guillem"
+                style={{ height: '42px', width: 'auto', objectFit: 'contain' }}
+              />
             </div>
-            <p style={{ fontSize: '0.9rem', lineHeight: 1.65, maxWidth: '300px' }}>
-              Red de centros de formación vial en la Comunitat Valenciana. Cursos intensivos presenciales en varios idiomas, permisos particulares y formación profesional CAP y ADR.
+            <p style={{ fontSize: '0.9rem', lineHeight: 1.65, maxWidth: '310px' }}>
+              Fundada en 1962 por D. Fernando Guillem Mascarell en Gandia. Más de 60 años formando conductores en toda la Comunitat Valenciana con flota propia, aulas informatizadas y trato cercano.
             </p>
           </div>
 
@@ -37,6 +34,9 @@ export default function Footer({ onNavigate, onSelectComarca }) {
               </button>
               <button type="button" className="footer-link-btn" onClick={() => onNavigate('cursos')}>
                 Cursos CAP, ADR e Intensivos
+              </button>
+              <button type="button" className="footer-link-btn" onClick={() => onNavigate('nosotros')}>
+                Quiénes somos y equipo
               </button>
               <button type="button" className="footer-link-btn" onClick={() => onNavigate('alumnos')}>
                 Zona Alumnos y Notas DGT
@@ -76,7 +76,16 @@ export default function Footer({ onNavigate, onSelectComarca }) {
               </a>
               <a href={getTelHref(CENTRAL_CONTACT.phoneMobile)} style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
                 <Phone size={15} />
-                <span>{CENTRAL_CONTACT.phoneMobile} (Móvil / WhatsApp)</span>
+                <span>{CENTRAL_CONTACT.phoneMobile} (Móvil)</span>
+              </a>
+              <a
+                href={`https://wa.me/${CENTRAL_CONTACT.whatsappNumber}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{ display: 'flex', gap: '8px', alignItems: 'center' }}
+              >
+                <MessageCircle size={15} />
+                <span>{CENTRAL_CONTACT.whatsappDisplay} (WhatsApp)</span>
               </a>
               <a href={`mailto:${CENTRAL_CONTACT.email}`} style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
                 <Mail size={15} />
@@ -87,8 +96,8 @@ export default function Footer({ onNavigate, onSelectComarca }) {
         </div>
 
         <div className="footer-bottom">
-          <span>© {new Date().getFullYear()} Autoescuelas Fernando Guillem · Comunitat Valenciana</span>
-          <span>Información centralizada y actualizada de los 19 centros activos</span>
+          <span>© Autoescuelas Fernando Guillem — Gandia (València), desde 1962</span>
+          <span>19 centros activos · Comunitat Valenciana</span>
         </div>
       </div>
     </footer>

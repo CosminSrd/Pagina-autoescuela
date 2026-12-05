@@ -1,4 +1,4 @@
-import { X, MapPin, Phone, Clock, Mail, ExternalLink, MessageSquare } from 'lucide-react';
+import { X, MapPin, Phone, Clock, Mail, ExternalLink, MessageSquare, Star } from 'lucide-react';
 import { getGoogleMapsUrl, getTelHref } from '../data/centers';
 
 export default function CenterDetailModal({ center, nearbyCenters, onClose, onSelectCenter, onRequestInfo }) {
@@ -23,8 +23,16 @@ export default function CenterDetailModal({ center, nearbyCenters, onClose, onSe
           <X size={18} />
         </button>
 
-        <div className="center-comarca">
-          {center.comarca} · {center.province}
+        <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '10px', marginBottom: '6px', paddingRight: '36px' }}>
+          <div className="center-comarca" style={{ marginBottom: 0 }}>
+            {center.comarca} · {center.province}
+          </div>
+          {center.rating && (
+            <span className="rating-pill">
+              <Star size={12} fill="currentColor" />
+              {center.rating.toFixed(1)} ({center.reviewsCount} reseñas)
+            </span>
+          )}
         </div>
         <h2 id="center-modal-title" style={{ fontSize: '1.6rem', marginBottom: '12px', paddingRight: '36px' }}>
           {center.name}

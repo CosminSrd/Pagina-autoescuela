@@ -1,18 +1,22 @@
 import { useState, useEffect } from 'react';
+import { MessageCircle } from 'lucide-react';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import HomePage from './pages/HomePage';
 import CentersPage from './pages/CentersPage';
 import LicensesPage from './pages/LicensesPage';
 import CoursesPage from './pages/CoursesPage';
+import AboutPage from './pages/AboutPage';
 import StudentsPage from './pages/StudentsPage';
 import ContactPage from './pages/ContactPage';
+import { CENTRAL_CONTACT } from './data/centers';
 
 const PAGE_TITLES = {
-  inicio: 'Autoescuelas Fernando Guillem | Red de Centros en la Comunitat Valenciana',
+  inicio: 'Autoescuelas Fernando Guillem | Desde 1962 · Comunitat Valenciana',
   centros: 'Nuestros 19 Centros | Autoescuelas Fernando Guillem',
   permisos: 'Permisos de Conducir (B, Moto, Camión, Bus) | Autoescuelas Fernando Guillem',
   cursos: 'Cursos Intensivos, CAP, ADR y Carretillero | Autoescuelas Fernando Guillem',
+  nosotros: 'Quiénes Somos (Desde 1962) | Autoescuelas Fernando Guillem',
   alumnos: 'Zona Alumnos y Notas DGT | Autoescuelas Fernando Guillem',
   contacto: 'Contacto y Matrícula | Autoescuelas Fernando Guillem',
 };
@@ -93,11 +97,25 @@ export default function App() {
         {activePage === 'cursos' && (
           <CoursesPage onRequestCourseInfo={handleRequestCourseInfo} />
         )}
+        {activePage === 'nosotros' && <AboutPage onNavigate={handleNavigate} />}
         {activePage === 'alumnos' && <StudentsPage onNavigate={handleNavigate} />}
         {activePage === 'contacto' && <ContactPage prefill={contactPrefill} />}
       </main>
 
       <Footer onNavigate={handleNavigate} onSelectComarca={handleSelectComarca} />
+
+      <a
+        href={`https://wa.me/${CENTRAL_CONTACT.whatsappNumber}?text=${encodeURIComponent(
+          'Hola, me gustaría recibir información sobre Autoescuelas Fernando Guillem.'
+        )}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="whatsapp-float"
+        aria-label="Escribir por WhatsApp a Autoescuelas Fernando Guillem"
+      >
+        <MessageCircle size={19} />
+        <span>WhatsApp</span>
+      </a>
     </div>
   );
 }

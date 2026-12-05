@@ -64,16 +64,16 @@ export default function HomePage({ onNavigate, onSearchCenters }) {
 
               <div className="hero-facts">
                 <div>
+                  <div className="hero-fact-value">Desde 1962</div>
+                  <div className="hero-fact-label">+60 años de experiencia</div>
+                </div>
+                <div>
                   <div className="hero-fact-value">{CENTERS.length} sedes</div>
                   <div className="hero-fact-label">En 5 comarcas</div>
                 </div>
                 <div>
-                  <div className="hero-fact-value">4+ idiomas</div>
-                  <div className="hero-fact-label">Aulas intensivas</div>
-                </div>
-                <div>
-                  <div className="hero-fact-value">Flota propia</div>
-                  <div className="hero-fact-label">Sin listas de espera</div>
+                  <div className="hero-fact-value">+600 reseñas</div>
+                  <div className="hero-fact-label">Alumnos verificados</div>
                 </div>
               </div>
             </div>
@@ -260,12 +260,34 @@ export default function HomePage({ onNavigate, onSearchCenters }) {
         </div>
       </section>
 
-      {/* VENTAJAS */}
+      {/* VENTAJAS Y LEGADO 1962 */}
       <section className="section">
         <div className="container">
-          <div className="section-header">
-            <span className="section-eyebrow">Por qué elegirnos</span>
-            <h2 className="section-title">Un método práctico diseñado para aprobar rápido</h2>
+          <div
+            style={{
+              display: 'flex',
+              flexWrap: 'wrap',
+              justifyContent: 'space-between',
+              alignItems: 'flex-end',
+              gap: '20px',
+              marginBottom: '44px',
+            }}
+          >
+            <div className="section-header" style={{ marginBottom: 0 }}>
+              <span className="section-eyebrow">Desde 1962 · Por qué elegirnos</span>
+              <h2 className="section-title">Más de 60 años acompañando a cada alumno</h2>
+              <p className="section-subtitle">
+                Fundada en Gandia por D. Fernando Guillem Mascarell, hoy seguimos con la misma filosofía familiar, aulas climatizadas con pantallas táctiles y flota propia renovada.
+              </p>
+            </div>
+            <button
+              type="button"
+              className="btn btn-secondary"
+              onClick={() => onNavigate('nosotros')}
+            >
+              Conoce nuestra historia
+              <ArrowRight size={16} />
+            </button>
           </div>
 
           <div className="grid-4">

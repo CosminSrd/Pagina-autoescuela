@@ -1,5 +1,5 @@
 // Fuente única de verdad para todos los centros activos de Autoescuelas Fernando Guillem
-// Datos unificados y depurados tras la auditoría de fernandoguillem.com
+// Datos unificados y depurados tras la auditoría de fernandoguillem.com y autoescuelafernandoguillemvalencia.es
 
 export const COMARCAS = [
   { id: 'todos', label: 'Todos los centros' },
@@ -19,9 +19,12 @@ export const SERVICE_FILTERS = [
 ];
 
 export const CENTRAL_CONTACT = {
+  foundedYear: 1962,
+  founder: 'D. Fernando Guillem Mascarell',
   phoneFixed: '962 950 709',
   phoneMobile: '647 990 037',
-  whatsappNumber: '34647990037',
+  whatsappNumber: '34628721943',
+  whatsappDisplay: '628 721 943',
   email: 'info@fernandoguillem.com',
   address: 'Plaza Elíptica, 13 · 46701 Gandia (València)',
 };
@@ -40,10 +43,12 @@ export const CENTERS = [
     mobile: '647 990 037',
     email: 'info@fernandoguillem.com',
     hours: 'L–V: 9:00–13:30 y 15:30–21:00 · Sáb: 9:00–13:30',
+    rating: 4.4,
+    reviewsCount: 136,
     isHQ: true,
     services: ['Permiso B', 'Moto', 'Intensivos Idiomas', 'Profesionales C/D', 'Centro CAP'],
     summary:
-      'Sede central con varios locales unidos. Aulas de cursos intensivos presenciales en español, chino, urdu/pakistaní y francés, con un ordenador por alumno.',
+      'Sede central histórica desde 1962 con varios locales unidos y aulas climatizadas. Cursos intensivos presenciales en español, chino, urdu/pakistaní y francés, con un ordenador por alumno.',
   },
   {
     id: 'gandia-cap',
@@ -73,6 +78,8 @@ export const CENTERS = [
     mobile: '662 946 538',
     email: 'renfe@fernandoguillem.es',
     hours: 'L–V: 9:30–13:30 y 16:00–20:30 · Sáb: 10:00–13:00',
+    rating: 4.7,
+    reviewsCount: 87,
     services: ['Permiso B', 'Moto', 'Intensivos Idiomas'],
     summary:
       'Ubicada junto a la estación de tren y autobús de Gandia. Punto de bienvenida para alumnos de fuera que llegan a los cursos intensivos.',
@@ -148,11 +155,13 @@ export const CENTERS = [
     address: 'C/ Pere Morell, 24',
     postalCode: '46600',
     phone: '962 402 881',
-    email: 'alzira1@fernandoguillem.es',
+    email: 'alzira1@fernandoguillem.com',
     hours: 'L–V: 9:30–20:30 (horario continuo)',
+    rating: 4.0,
+    reviewsCount: 80,
     services: ['Centro CAP', 'ADR y Carretillero', 'Profesionales C/D', 'Permiso B'],
     summary:
-      'Centro homologado CAP en Alzira con cursos semanales de CAP, ADR, transportista y permisos profesionales.',
+      'Centro homologado CAP en Alzira con horario ininterrumpido y cursos semanales de CAP, ADR, transportista y permisos profesionales.',
   },
   {
     id: 'alzira-gandia',
@@ -164,7 +173,7 @@ export const CENTERS = [
     postalCode: '46600',
     phone: '962 402 582',
     mobile: '662 945 918',
-    email: 'alzira2@fernandoguillem.es',
+    email: 'alzira2@fernandoguillem.com',
     hours: 'L–V: 9:30–20:30 (horario continuo)',
     services: ['Permiso B', 'Moto'],
     summary:
@@ -180,11 +189,13 @@ export const CENTERS = [
     postalCode: '46680',
     phone: '962 424 226',
     mobile: '662 945 919',
-    email: 'algemesi@fernandoguillem.es',
+    email: 'autoescuelaguillemalgemesi@gmail.com',
     hours: 'L–V: 10:00–13:30 y 16:00–20:30',
-    services: ['Permiso B', 'Moto', 'Profesionales C/D'],
+    rating: 4.8,
+    reviewsCount: 145,
+    services: ['Permiso B', 'Moto', 'Profesionales C/D', 'Centro CAP'],
     summary:
-      'Centro consolidado en Algemesí con alta valoración de alumnos. Preparación de permisos AM, A1, A2, A, B, B+E, B96, C y D.',
+      'Centro consolidado en Algemesí con una de las mejores valoraciones de alumnos. Preparación de coche, moto, pesados y CAP.',
   },
   {
     id: 'carcaixent',
@@ -195,7 +206,7 @@ export const CENTERS = [
     address: 'Avda. Joan XXIII, 24',
     postalCode: '46740',
     phone: '962 461 657',
-    email: 'carcaixent@fernandoguillem.es',
+    email: 'carcaixent@fernandoguillem.com',
     hours: 'L–V: 10:00–13:30 y 16:30–20:30',
     services: ['Permiso B', 'Moto'],
     summary:
@@ -210,8 +221,10 @@ export const CENTERS = [
     address: 'C/ Almussafes, 20A',
     postalCode: '46450',
     phone: '673 085 555',
-    email: 'benifaio@fernandoguillem.es',
+    email: 'benifaio@fernandoguillem.com',
     hours: 'L–V: 10:00–13:30 y 16:30–20:30',
+    rating: 4.3,
+    reviewsCount: 29,
     services: ['Permiso B', 'Moto'],
     summary:
       'Centro cercano en Benifaió especializado en permisos AM, A1, A2 y B con profesores dedicados.',
@@ -225,7 +238,7 @@ export const CENTERS = [
     address: 'Avda. Reyes Católicos, 3',
     postalCode: '46230',
     phone: '961 750 087',
-    email: 'alginet@fernandoguillem.es',
+    email: 'alginet@fernandoguillem.com',
     hours: 'L–V: 10:00–13:30 y 16:00–20:00',
     services: ['Permiso B', 'Moto', 'Profesionales C/D', 'ADR y Carretillero'],
     summary:
@@ -235,18 +248,21 @@ export const CENTERS = [
   // ==================== VALÈNCIA ====================
   {
     id: 'valencia-puerto',
-    name: 'València Puerto — Centro CAP',
+    name: 'València Av. del Puerto — Centro CAP',
     town: 'València',
     comarca: 'València',
     province: 'València',
-    address: 'Avda. del Puerto, 254',
+    address: 'Avda. del Puerto, 254 (Camins al Grau)',
     postalCode: '46023',
     phone: '628 721 943',
+    mobile: '962 197 622',
     email: 'avpuerto@fernandoguillem.com',
     hours: 'L–V: 10:15–13:30 y 16:30–20:30',
+    rating: 4.9,
+    reviewsCount: 98,
     services: ['Centro CAP', 'ADR y Carretillero', 'Profesionales C/D', 'Permiso B'],
     summary:
-      'Centro CAP en València capital con convocatoria frecuente de cursos profesionales (CAP, ADR, transportista) y permisos de conducción.',
+      'En pleno Camins al Grau, a un paso del Puerto. Centro CAP homologado con matrícula online disponible, permisos B, moto, pesados y atención cercana.',
   },
 
   // ==================== LA MARINA ALTA (ALICANTE) ====================
@@ -277,6 +293,8 @@ export const CENTERS = [
     phone: '682 599 680',
     email: 'info@fernandoguillem.com',
     hours: 'L–V: 10:00–13:00 y 16:00–20:00',
+    rating: 4.6,
+    reviewsCount: 11,
     services: ['Permiso B', 'Moto', 'Centro CAP'],
     summary:
       'Segunda sede en Dénia con formación teórica y práctica y gestión de cursos profesionales CAP.',
@@ -292,6 +310,8 @@ export const CENTERS = [
     phone: '966 456 702',
     email: 'info@fernandoguillem.com',
     hours: 'Mar y Jue: 16:00–20:00 (resto de días con cita)',
+    rating: 4.2,
+    reviewsCount: 6,
     services: ['Permiso B', 'Moto'],
     summary:
       'Centro local en Pedreguer para preparar el teórico y las prácticas sin salir de la comarca.',

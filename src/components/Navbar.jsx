@@ -1,13 +1,15 @@
 import { useState } from 'react';
 import { Menu, X, Phone } from 'lucide-react';
 import { CENTRAL_CONTACT, getTelHref } from '../data/centers';
+import logoOficial from '../assets/logo-oficial.webp';
 
 const NAV_ITEMS = [
   { id: 'inicio', label: 'Inicio' },
   { id: 'centros', label: 'Centros' },
   { id: 'permisos', label: 'Permisos' },
-  { id: 'cursos', label: 'Cursos e Intensivos' },
-  { id: 'alumnos', label: 'Zona Alumnos' },
+  { id: 'cursos', label: 'Cursos' },
+  { id: 'nosotros', label: 'Nosotros' },
+  { id: 'alumnos', label: 'Alumnos' },
 ];
 
 export default function Navbar({ activePage, onNavigate }) {
@@ -28,10 +30,13 @@ export default function Navbar({ activePage, onNavigate }) {
           onClick={() => handleNav('inicio')}
           aria-label="Ir al inicio de Autoescuelas Fernando Guillem"
         >
-          <span className="brand-mark">FG</span>
-          <span className="brand-text">
-            <span className="brand-name">Fernando Guillem</span>
-            <span className="brand-sub">Red de Autoescuelas · C. Valenciana</span>
+          <img
+            src={logoOficial}
+            alt="Autoescuelas Fernando Guillem"
+            className="brand-logo-img"
+          />
+          <span className="years-badge" title="Formando conductores desde 1962">
+            +60 años
           </span>
         </button>
 
@@ -64,7 +69,7 @@ export default function Navbar({ activePage, onNavigate }) {
             className="btn btn-primary btn-sm"
             onClick={() => handleNav('contacto')}
           >
-            Pedir información
+            Matricúlate
           </button>
         </div>
 
@@ -115,7 +120,7 @@ export default function Navbar({ activePage, onNavigate }) {
             style={{ width: '100%' }}
             onClick={() => handleNav('contacto')}
           >
-            Pedir información
+            Matricúlate / Pedir info
           </button>
         </div>
       </div>

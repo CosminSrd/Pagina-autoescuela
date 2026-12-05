@@ -1,5 +1,5 @@
 import { useMemo, useState, useEffect } from 'react';
-import { Search, MapPin, Phone, Clock, ExternalLink, Info } from 'lucide-react';
+import { Search, MapPin, Phone, Clock, ExternalLink, Info, Star } from 'lucide-react';
 import {
   CENTERS,
   COMARCAS,
@@ -171,7 +171,15 @@ export default function CentersPage({ initialFilter, onRequestCenterInfo }) {
                       </div>
                       <h2 className="center-name">{center.name}</h2>
                     </div>
-                    {center.isHQ && <span className="tag tag-intensivo">Sede Central</span>}
+                    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '6px' }}>
+                      {center.isHQ && <span className="tag tag-intensivo">Sede Central</span>}
+                      {center.rating && (
+                        <span className="rating-pill" title={`${center.rating} de 5 en Google (${center.reviewsCount} reseñas)`}>
+                          <Star size={12} fill="currentColor" />
+                          {center.rating.toFixed(1)} ({center.reviewsCount})
+                        </span>
+                      )}
+                    </div>
                   </div>
 
                   <div className="center-meta">
